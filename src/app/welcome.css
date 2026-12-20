@@ -1,0 +1,110 @@
+/* The portfolio stays rendered and scrollable behind this short introduction. */
+#sco-welcome { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-sco-welcome] #sco-welcome {
+    display: grid;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    background: radial-gradient(ellipse 60% 70% at 50% 46%,var(--ambient),transparent),var(--bg);
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    animation: welcome-dismiss 1700ms linear both;
+  }
+  #sco-welcome::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(var(--dot) .85px, transparent 1.15px) center / 19px 19px;
+    -webkit-mask-image: radial-gradient(circle,black,transparent min(33rem,82vw));
+    mask-image: radial-gradient(circle,black,transparent min(33rem,82vw));
+  }
+  .welcome-lockup {
+    display: grid;
+    justify-items: center;
+    gap: clamp(.35rem, 1.2vh, .72rem);
+    animation: welcome-lift 360ms 1040ms var(--ease-in-out) both;
+  }
+  .welcome-logo {
+    --sco-cut: var(--bg);
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(73vw, 21rem, 72vh);
+    width: min(73vw, 21rem, 72svh);
+    aspect-ratio: 1.46;
+  }
+  .welcome-logo::before {
+    content: "";
+    position: absolute;
+    inset: -35% -18%;
+    background: radial-gradient(ellipse at 65% 55%,var(--metal-halo),transparent 48%),
+                radial-gradient(ellipse at 35% 45%,var(--ambient),transparent 49%);
+    -webkit-mask-image: radial-gradient(ellipse closest-side,black 42%,transparent);
+    mask-image: radial-gradient(ellipse closest-side,black 42%,transparent);
+  }
+  .welcome-logo .sco {
+    position: relative;
+    width: 80%;
+    height: auto;
+    filter: drop-shadow(0 13px 16px #14191f30);
+    animation: welcome-arrive 650ms var(--ease-out) both;
+  }
+  .welcome-logo .sco-sheen { animation: welcome-shine 670ms 400ms linear both; }
+  .welcome-orbit {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-21deg);
+    animation: welcome-orbit 830ms 100ms var(--ease-out) both;
+  }
+  .welcome-back { clip-path: inset(-8% -8% 50%); }
+  .welcome-front { clip-path: inset(50% -8% -8%); }
+  .welcome-orbit::before {
+    content: "";
+    position: absolute;
+    inset: 28% 0;
+    border-radius: 50%;
+    padding: 1.6px;
+    background: linear-gradient(90deg,var(--strand-a),var(--accent),var(--strand-d));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  .welcome-orbit::after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    top: calc(50% - 3.5px);
+    right: -2.7px;
+    background: white;
+    box-shadow: 0 0 4px 2px var(--strand-d),0 0 13px 3px var(--strand-d);
+  }
+  .welcome-lockup > span {
+    font: 530 clamp(1.86rem, 7.5vw, 2.38rem)/1.12 var(--display);
+    letter-spacing: -.06em;
+    animation: welcome-name 500ms 280ms var(--ease-out) both;
+  }
+  @keyframes welcome-arrive {
+    from { opacity: 0; transform: perspective(680px) translateY(16px) rotateY(-28deg) scale(.91); }
+  }
+  @keyframes welcome-orbit {
+    from { opacity: 0; transform: rotate(-55deg) scale(.9); }
+  }
+  @keyframes welcome-shine { to { transform: translateX(840px); } }
+  @keyframes welcome-name { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes welcome-lift { to { opacity: 0; transform: translateY(-12px) scale(1.05); } }
+  @keyframes welcome-dismiss {
+    0%, 72% { opacity: 1; visibility: visible; }
+    100% { opacity: 0; visibility: hidden; }
+  }
+}

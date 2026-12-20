@@ -1,0 +1,80 @@
+.career-head,.map-foot,.map-foot p,.jump-map,.map-return,.case-link,.job-more summary {
+  display:flex;align-items:center;gap:.45rem;
+}
+.career-head,.map-foot {justify-content:space-between;}
+.career-head {align-items:flex-end;flex-wrap:wrap;}
+.jump-map,.map-return,.case-link,.job-more summary {
+  min-height:44px;cursor:pointer;font-size:.88rem;font-weight:540;color:var(--accent);width:fit-content;
+}
+.map-return,.jump-map {display:none;}
+.career-layout {
+  display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr);align-items:start;
+  gap:2rem;margin-top:2.25rem;
+}
+.timeline {padding-left:1.8rem;position:relative;overflow-anchor:none;}
+.timeline::before,.timeline::after {content:"";position:absolute;top:1.45rem;left:5px;}
+.timeline::before {width:1px;height:var(--rail,85%);background:linear-gradient(var(--accent),var(--accent) var(--stop,0px),var(--border-strong) var(--stop,0px));}
+.timeline::after {
+  z-index:1;width:9px;height:9px;border-radius:50%;background:var(--accent);pointer-events:none;
+  transform:translate3d(-50%,calc(var(--stop,0px) - 50%),0);
+  box-shadow:0 0 0 5px var(--accent-soft),0 0 18px color-mix(in srgb,var(--accent) 55%,transparent);
+}
+.timeline>li {position:relative;box-shadow:inset 0 -1px var(--border);}
+.timeline>li:last-child {box-shadow:none;}
+.job-toggle {
+  display:grid;text-align:left;cursor:pointer;width:100%;gap:.25rem;
+  padding:.92rem 1.65rem 1rem 0;position:relative;
+  scroll-margin-top:calc(var(--header-height) + 1.25rem + env(safe-area-inset-top));
+}
+.job-toggle::before {
+  content:"";position:absolute;left:calc(5px - 1.8rem);top:1.45rem;transform:translate(-50%,-50%);
+  width:7px;height:7px;border-radius:50%;background:var(--fg-subtle);box-shadow:0 0 0 4px var(--bg);
+}
+.period {font:450 .76rem/1.45 var(--font-geist-mono),monospace;color:var(--fg-subtle);}
+.organisation {line-height:1.27;}
+.chevron {position:absolute;right:2px;top:calc(50% - 9px);color:var(--fg-muted);}
+[data-selected=true] .chevron,.job-more details[open] summary svg {transform:rotate(45deg);}
+[data-current=true] .period,[data-selected=true] .chevron {color:var(--accent);}
+.job-details {display:grid;grid-template-rows:0fr;opacity:0;color:var(--fg-muted);line-height:1.55;font-size:.94rem;}
+.job-details>div {min-height:0;overflow:hidden;}
+.job-details[aria-hidden=false] {grid-template-rows:1fr;opacity:1;}
+.job-title {font-weight:500;color:var(--fg);padding-bottom:.3rem;}
+.job-more {position:relative;margin-block:.2rem .6rem;}
+.job-more summary {list-style:none;color:var(--fg-muted);}
+.job-more .case-link {position:absolute;top:0;right:0;}
+.job-more summary::-webkit-details-marker {display:none;}
+.job-more details>div {padding:.65rem 0 .85rem;font-size:.89rem;}
+.job-more ul {list-style:disc;padding-left:1rem;margin-block:.8rem;}
+.job-more li+li {margin-top:.35rem;}
+.job-tools {font-size:.82rem;color:var(--accent);}
+.career-map {position:sticky;outline:none;}
+.map-foot {flex-wrap:wrap;font-size:.82rem;color:var(--fg-muted);margin-top:.6rem;}
+.map-foot p svg {flex-shrink:0;color:var(--accent);}
+.map-loading {height:40rem;background:var(--bg-elevated);border-radius:1rem;}
+@media(max-width:1170px){.jump-map {display:flex;}}
+@media(max-width:990px) {
+  .career-layout {grid-template-columns:100%;margin-top:1rem;}
+  .career-map {position:static;}
+  .map-return {display:flex;}
+}
+@media(max-width:700px){
+  .timeline-frame .timeline .organisation {font-size:1.135rem;letter-spacing:-.028em;}
+  .period {font-size:.7rem;letter-spacing:-.025em;}
+  .job-toggle {padding-bottom:.8rem;}
+  .career-layout {gap:1.3rem;}
+  .job-details {font-size:.89rem;}
+  .job-more :is(summary,.case-link) {font-size:.8rem;gap:.2rem;}
+  .map-foot p {width:100%;}
+}
+@media(max-width:365px){
+  .job-more .case-link {position:static;}
+  .career-head .jump-map {font-size:.8rem;}
+}
+@media(hover:hover){.case-link:hover,.job-toggle:hover .organisation,.job-more summary:hover {color:var(--fg);}}
+@media(prefers-reduced-motion:no-preference) {
+  .timeline::after {transition:transform .31s var(--ease-out);}
+  .job-details {transition:grid-template-rows .3s var(--ease-out),opacity .24s;}
+  .job-more details[open]>div {animation:body-in .32s var(--ease-out);}
+  .chevron,.job-more summary svg,.case-link svg {transition:transform .28s var(--ease-out);}
+  .case-link:hover svg {transform:translate(2px,-2px);}
+}

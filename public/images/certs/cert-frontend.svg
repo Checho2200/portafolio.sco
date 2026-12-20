@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" fill="none">
+  <rect width="800" height="540" rx="18" fill="#110F1A"/>
+  <rect x="22" y="22" width="756" height="496" rx="12" fill="#161426" stroke="#27243D" stroke-width="2"/>
+  <rect x="38" y="38" width="724" height="464" rx="8" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="64" y="64" width="170" height="32" rx="8" fill="#0284C7" fill-opacity="0.22" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="149" y="85" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="12" font-weight="700">FRONTEND &amp; GIT</text>
+  <text x="64" y="160" fill="#94A3B8" font-family="monospace" font-size="13" letter-spacing="2">CERTIFICACIÓN WEB</text>
+  <text x="64" y="210" fill="#F8FAFC" font-family="sans-serif" font-size="30" font-weight="700">Desarrollo Web Front End &amp; Control Git</text>
+  <text x="64" y="252" fill="#CBD5E1" font-family="sans-serif" font-size="18">Otorgado a Sergio Alessandro Ciudad Ora</text>
+  <rect x="64" y="308" width="672" height="90" rx="10" fill="#0F172A" stroke="#1E293B"/>
+  <text x="88" y="344" fill="#38BDF8" font-family="monospace" font-size="14">Alura Latam Git &amp; GitHub · Udemy Front End Developer</text>
+  <text x="88" y="374" fill="#64748B" font-family="monospace" font-size="12">Vista previa de credencial · Puedes subir la captura real en public/images/certs/</text>
+  <circle cx="690" cy="120" r="36" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+  <text x="690" y="125" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="14" font-weight="700">VERIFIED</text>
+</svg>

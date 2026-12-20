@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -90 565 565">
+  <rect x="-24" y="-90" width="565" height="565" fill="#101113" rx="114" />
+  <defs>
+    <path id="s" d="M199 94C174 38 55 52 55 115C55 180 205 124 205 201C205 268 76 278 39 217" />
+    <path id="c" d="M342 130C283 55 153 78 153 185C153 297 285 319 346 245" />
+    <path id="o" d="M391 114C338 114 300 156 300 215C300 274 338 316 391 316C444 316 482 274 482 215C482 156 444 114 391 114Z" />
+    <clipPath id="bridge"><path d="M95 116L236 134V209L95 188Z" /></clipPath>
+    <clipPath id="link"><path d="M262 18H395V191H264Z" /></clipPath>
+  </defs>
+  <g fill="none" stroke-width="58" stroke-linecap="round" transform="translate(32 0) skewX(-10)">
+    <use href="#s" stroke="#fafafa"/>
+    <use href="#c" stroke="#101113" stroke-width="77"/><use href="#c" stroke="#ddd9d0"/>
+    <use href="#o" stroke="#101113" stroke-width="77"/><use href="#o" stroke="#c0c8d4"/>
+    <g clip-path="url(#link)"><use href="#c" stroke="#101113" stroke-width="77"/><use href="#c" stroke="#ddd9d0"/></g>
+    <g clip-path="url(#bridge)"><use href="#s" stroke="#101113" stroke-width="77"/><use href="#s" stroke="#fafafa"/></g>
+  </g>
+</svg>
